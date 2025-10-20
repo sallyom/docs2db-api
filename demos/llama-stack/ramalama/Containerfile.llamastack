@@ -1,0 +1,10 @@
+FROM quay.io/ramalama/llama-stack:latest
+
+# Install psycopg2-binary in system Python
+RUN python3 -m pip install --break-system-packages psycopg2-binary
+
+# Create a wrapper script that ensures venv has system packages
+COPY --chmod=755 llamastack-wrapper.sh /usr/local/bin/llamastack-wrapper.sh
+
+ENTRYPOINT ["/usr/local/bin/llamastack-wrapper.sh"]
+CMD ["llama", "stack", "run", "--image-type", "venv", "/etc/ramalama/ramalama-run.yaml"]

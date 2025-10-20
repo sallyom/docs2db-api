@@ -1,0 +1,20 @@
+FROM docker.io/pgvector/pgvector:pg17
+
+# Copy entrypoint script and make it executable
+COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
+
+# Copy the database dump
+COPY ragdb_dump.sql /tmp/ragdb.dump
+
+# Set environment variables with defaults
+ENV DB_HOST=127.0.0.1
+ENV DB_PORT=5432
+ENV DB_USER=postgres
+ENV DB_PASSWORD=postgres
+ENV POSTGRES_DB=ragdb
+
+# Expose PostgreSQL port
+EXPOSE 5432
+
+# Set the entrypoint to our custom script
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
